@@ -1,0 +1,54 @@
+---
+// Holding page: renders only facts from career.yaml (person.name, person.headline, links).
+import { loadCareer } from "../../scripts/lib/load-career.ts";
+import { links, person } from "../lib/career/select.ts";
+import "../styles/base.css";
+
+const career = loadCareer();
+const me = person(career);
+const linkList = links(career);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{me.name}</title>
+  </head>
+  <body>
+    <main class="holding">
+      <h1>{me.name}</h1>
+      <p>{me.headline}</p>
+      <ul>
+        {linkList.map((l) => (
+          <li><a href={l.url}>{l.label}</a></li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>
+
+<style>
+  .holding {
+    padding: var(--space-6) var(--gutter);
+  }
+  h1 {
+    font-size: var(--step-3);
+  }
+  p {
+    font-size: var(--step-1);
+    margin: var(--space-3) 0 var(--space-5);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-mono);
+  }
+</style>
