@@ -1,0 +1,92 @@
+---
+// Resume web view and PDF source (README 15). Every fact comes from career.yaml through the selectors.
+import { loadCareer } from "../../scripts/lib/load-career.ts";
+import Print from "../layouts/Print.astro";
+import { roleRange } from "../lib/career/format.ts";
+import { claimsFor, links, person, resumeProjects, resumeRoles, resumeSkills } from "../lib/career/select.ts";
+
+const career = loadCareer();
+const me = person(career);
+const linkList = links(career);
+const roles = resumeRoles(career).map((role) => ({ role, claims: claimsFor(career, role.claims, "resume") }));
+const projects = resumeProjects(career);
+const skills = resumeSkills(career);
+const displayUrl = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+---
+
+<Print title={`Resume · ${me.name}`} description={me.subline}>
+  <main id="main" class="shell">
+    <p class="download"><a href="/daniel-minton-resume.pdf" download>Download PDF</a></p>
+    <article class="resume">
+      <header>
+        <h1>{me.name}</h1>
+        <p class="headline">{me.headline}</p>
+        <p>{me.subline}</p>
+        <p class="contact">
+          <span>{me.location}</span>
+          <span><a href={`mailto:${me.email}`}>{me.email}</a></span>
+        </p>
+        <p class="summary">{me.summary}</p>
+      </header>
+
+      <section aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        {roles.map(({ role, claims }) => (
+          <div class="entry">
+            <div class="head">
+              <h3>{role.title}, {role.org}</h3>
+              <p class="meta">
+                <span>{role.location}</span>
+                <span>{roleRange(role)}</span>
+              </p>
+            </div>
+            {claims.length > 0 && (
+              <ul>
+                {claims.map((c) => (
+                  <li>{c.text}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </section>
+
+      {projects.length > 0 && (
+        <section aria-labelledby="projects">
+          <h2 id="projects">Projects</h2>
+          {projects.map((p) => (
+            <div class="entry">
+              <p class="line">
+                <span class="name">{p.name}</span>
+                {p.statusLabel && <span class="label"> (In progress)</span>}
+                <span>: {p.oneLiner}</span>
+              </p>
+              <p class="meta">{p.stack.join(", ")}</p>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <section aria-labelledby="skills" class="skills">
+        <h2 id="skills">Skills</h2>
+        {skills.map((g) => (
+          <p>
+            <strong>{g.group}:</strong> {g.items.join(", ")}
+          </p>
+        ))}
+      </section>
+
+      {/* Links print once, as readable URLs, so ATS parsers get them as text (no label-only duplicates in the header). */}
+      <section aria-labelledby="links">
+        <h2 id="links">Links</h2>
+        <p class="inline">
+          {linkList.map((l) => (
+            <span>
+              {l.label}: <a href={l.url}>{displayUrl(l.url)}</a>
+            </span>
+          ))}
+        </p>
+      </section>
+    </article>
+  </main>
+</Print>

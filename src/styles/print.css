@@ -1,0 +1,213 @@
+/* Resume layout (README 15.2). Print is the source of truth; screen only adds the dark ground around the sheet. */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono";
+@import "./tokens.css";
+
+@page {
+  size: Letter;
+  margin: 0.5in 0.55in;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.resume {
+  --resume-body: 10.5pt;
+  --resume-leading: 1.25;
+  --resume-heading: 11pt;
+  --resume-name: 20pt;
+  --resume-mono: 8.5pt;
+
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-body);
+  font-size: var(--resume-body);
+  line-height: var(--resume-leading);
+}
+
+.resume a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.resume h1,
+.resume h2,
+.resume h3,
+.resume p,
+.resume ul {
+  margin: 0;
+}
+
+.resume h1 {
+  font-size: var(--resume-name);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  padding-bottom: 3pt;
+  border-bottom: 1pt solid var(--accent);
+}
+
+.resume .headline {
+  margin-top: 4pt;
+  font-size: var(--resume-heading);
+  font-weight: 600;
+}
+
+.resume .contact {
+  margin-top: 2pt;
+}
+
+.resume .contact span + span::before,
+.resume .meta span + span::before,
+.resume .inline span + span::before {
+  content: " · ";
+}
+
+.resume .summary {
+  margin-top: 5pt;
+}
+
+.resume section {
+  margin-top: 8pt;
+}
+
+.resume h2 {
+  font-size: var(--resume-heading);
+  font-weight: 600;
+  padding-bottom: 1pt;
+  border-bottom: 0.5pt solid #000000;
+  margin-bottom: 2pt;
+}
+
+.resume h3,
+.resume .name {
+  font-size: var(--resume-body);
+  font-weight: 600;
+}
+
+/* A real text separator after the title: the flex gap is not text, and without it the PDF text layer
+   runs the employer into the location ("Org San Francisco, CA"). */
+.resume .head h3::after {
+  content: " \00B7";
+  /* Kept in the text layer for ATS parsing, invisible on the page. */
+  color: transparent;
+}
+
+.resume .head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 12pt;
+}
+
+.resume .entry + .entry {
+  margin-top: 4pt;
+}
+
+.resume .meta,
+.resume .label {
+  font-family: var(--font-mono);
+  font-size: var(--resume-mono);
+  letter-spacing: var(--tracking-mono);
+}
+
+.resume .label {
+  font-weight: 600;
+}
+
+.resume ul {
+  padding-left: 12pt;
+}
+
+.resume li {
+  margin-top: 1pt;
+}
+
+.resume .skills p + p {
+  margin-top: 1pt;
+}
+
+.resume .skills strong {
+  font-weight: 600;
+}
+
+.download {
+  display: none;
+}
+
+@media screen {
+  html {
+    background: var(--ground);
+    color: var(--ink-1);
+  }
+
+  .shell {
+    min-height: 100vh;
+    padding: var(--space-5) var(--space-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .download {
+    display: block;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: var(--tracking-mono);
+  }
+
+  .download a {
+    color: var(--accent);
+  }
+
+  .resume {
+    width: 100%;
+    max-width: 8.5in;
+    padding: 0.5in 0.55in;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .skip:focus {
+    left: var(--space-3);
+    top: var(--space-3);
+    background: var(--ground);
+    color: var(--ink-0);
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .skip {
+    display: none;
+  }
+}

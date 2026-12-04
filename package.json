@@ -1,0 +1,40 @@
+{
+  "name": "danielminton-com",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/check-claims.ts --offline && astro build && node scripts/resume-pdf.ts && node scripts/check-claims.ts --dist",
+    "preview": "astro preview --ignore-lock",
+    "check": "node scripts/check-claims.ts --offline && astro check && biome check . && vitest run",
+    "check:claims": "node scripts/check-claims.ts",
+    "test:e2e": "playwright test",
+    "resume:pdf": "node scripts/resume-pdf.ts",
+    "export:linkedin": "node scripts/export-linkedin.ts"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/sitemap": "3.7.7",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "astro": "7.4.14",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.65.2",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "playwright": "1.65.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

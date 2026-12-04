@@ -1,0 +1,10 @@
+.idea/
+Profile.pdf
+.env.local
+.env*.local
+node_modules/
+dist/
+out/
+.astro/
+test-results/
+playwright-report/

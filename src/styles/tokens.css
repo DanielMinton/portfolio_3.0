@@ -1,0 +1,41 @@
+:root {
+  /* ground and ink */
+  --ground: #000000;
+  --ink-0: #ffffff;         /* headings */
+  --ink-1: #d9d9d9;         /* body */
+  --ink-2: #8c8c8c;         /* labels, particles */
+  --ink-3: #4d4d4d;         /* rules, borders */
+  --accent: #ff2d20;        /* the one point that matters */
+
+  /* type */
+  --font-display: "Geist Variable", system-ui, sans-serif;
+  --font-body: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --step--1: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);  /* mono labels */
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.125rem);       /* body */
+  --step-1:  clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --step-2:  clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
+  --step-3:  clamp(3rem, 2rem + 5vw, 7.5rem);             /* chapter headings */
+
+  --leading-tight: 0.95;
+  --leading-body: 1.55;
+  --tracking-display: -0.03em;
+  --tracking-mono: 0.04em;
+
+  /* space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 8rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 600ms;
+}
