@@ -1,0 +1,279 @@
+# Source of truth for every career fact. README section 7.
+# Repo is public: attestation refs are opaque ids; names live outside the repo.
+# Copy below is DRAFT v1 (2026-12-04), written only from claims that pass R1 to R8.
+
+person:
+  name: Daniel Minton
+  headline: Solutions Engineer   # D-01, ADR-0001
+  subline: "Consultant and builder: AI workflows, operations software, network infrastructure"
+  location: San Francisco, CA · Open to remote
+  email: daniel_minton@icloud.com
+  summary: >-
+    Solutions engineer with fifteen years running client-facing consultancies. Ran a statewide
+    licensing practice and a technology consultancy for 50+ B2B clients, then did contract network
+    engineering at JPMorganChase. Founded Ohana Recovery and built its live member platform.
+
+roles:
+  - id: urban-services-ymca
+    org: Urban Services YMCA
+    title: Case Manager
+    location: San Francisco, CA
+    employment: full-time
+    start: "2026-07"
+    current: true
+    summary: Case management and peer support for San Francisco families with open dependency and delinquency cases.
+    claims: [ymca-case-management]
+    visibility: resume
+
+  - id: jpmc-network
+    org: "LA Data (client: JPMorganChase)"
+    title: Network Engineer
+    location: San Francisco Bay Area
+    employment: contract
+    start: "2025-06"
+    end: "2026-06"
+    summary: Contract network engineer on infrastructure remediation and refresh across JPMorganChase Bay Area sites.
+    claims: [jpmc-device-lifecycle, jpmc-physical-remediation, jpmc-cutovers]
+    visibility: public
+
+  - id: ohana-recovery
+    org: Ohana Recovery
+    title: Founder
+    location: San Francisco, CA
+    employment: founder
+    start: "2025-07"
+    current: true
+    summary: Founded a free, volunteer-run peer support meeting that runs late at night, year round. Built and run its member platform.
+    claims: [ohana-platform-shipped]
+    visibility: public
+
+  - id: neon-panda
+    org: Neon Panda Technology Management
+    title: Founder
+    location: Tampa Bay, FL
+    employment: founder
+    start: "2011-10"
+    end: "2020-10"                 # confirmed by Daniel 2026-12-04. LinkedIn still shows Oct 2019 to Present; update it
+    summary: Solo technology consultancy for B2B clients across infrastructure, systems administration and operations, mostly in hospitality and regulated industries.
+    claims: [np-clients]
+    visibility: public
+
+  - id: beverage-license-consultants
+    org: Beverage License Consultants, Inc.
+    title: President
+    location: Florida (statewide)
+    employment: full-time         # family company; not founder
+    start: "2007-08"
+    end: "2022-08"
+    summary: Family-owned consultancy handling alcoholic beverage licensing across Florida, run largely as a one-person shop until it closed in 2022.
+    claims: [blc-document-automation, blc-engagements, blc-lending]
+    visibility: public
+
+projects:
+  - slug: ohanalive
+    name: Ohana Live
+    oneLiner: Member platform for a late-night online recovery meeting
+    status: shipped                # live at www.ohanarecovery.org (HTTP 200, checked 2026-12-04)
+    role: ohana-recovery
+    stack: [Next.js, React, TypeScript, Django, PostgreSQL, Railway, Claude API]
+    outcome: Live at ohanarecovery.org with staff-approved sign-ups, a moderated forum and an on-device encrypted vault.
+    claims: [ohana-platform-shipped]
+    caseStudy: false               # candidate for true in M4
+    visibility: public
+
+  - slug: hotel-voice-ai
+    name: Hotel Voice AI
+    oneLiner: Voice AI agents for hotel concierge, booking and guest calls
+    status: shipped                # Daniel: real work. Demo URL 404; code verified in repo 2026-12-04
+    stack: [Next.js, TypeScript, VAPI, OpenAI API, PostgreSQL, Prisma]
+    outcome: A multilingual concierge with retrieval, a multi-agent booking flow and scheduled outbound guest calls.
+    claims: [ai-hotel-voice]
+    visibility: public
+
+  - slug: ticket-triage
+    name: Support Ticket Triage
+    oneLiner: Ticket categorization and priority routing on a LangGraph workflow
+    status: shipped                # Daniel: real work
+    stack: [Python, FastAPI, LangGraph, PostgreSQL, Next.js, Docker]
+    outcome: Sorts and prioritizes incoming tickets with a deterministic classifier, so routing is predictable and testable.
+    claims: [ai-ticket-triage]
+    visibility: public
+
+  - slug: guest-request-router
+    name: Guest Request Router
+    oneLiner: Hotel guest request routing proof of concept for Flowtel AI
+    status: shipped                # finished proof of concept; README calls it a code challenge
+    stack: [TypeScript, LangGraph.js, OpenAI API, Express, PostgreSQL, Next.js]
+    outcome: Routes incoming guest requests to the right hotel department using LangGraph.js and GPT-4o mini.
+    claims: [ai-guest-request-router]
+    visibility: public
+
+  - slug: fieldservice-dispatcher
+    name: Field Service Dispatcher Console
+    oneLiner: Dispatcher console built on the Microsoft Power Platform
+    status: shipped                # public demo HTTP 200, checked 2026-12-04
+    stack: [Power Apps, Dataverse, Power Automate, Copilot Studio]
+    outcome: Public demo with seeded work orders and a Copilot Studio assistant, built for a Microsoft builder challenge.
+    claims: [fieldservice-dispatcher-built]
+    visibility: public
+
+  - slug: snaxhub
+    name: Private Chef OS
+    oneLiner: TODO
+    status: in-progress            # no live deploy
+    stack: [Next.js, TypeScript, Supabase, PostgreSQL, Drizzle, Zod]
+    outcome: TODO
+    claims: []
+    visibility: private            # personal project; decide before launch
+
+  - slug: mise-pos
+    name: Mise POS
+    oneLiner: TODO
+    status: in-progress            # prototype; demo URL returns 404
+    stack: []
+    outcome: TODO
+    claims: []
+    visibility: private
+
+claims:
+  - id: ymca-case-management
+    text: Direct case management and peer support for parents with open dependency and delinquency cases in San Francisco.
+    evidence:
+      - kind: attestation
+        ref: att-01
+        visibility: private
+    visibility: resume
+
+  - id: jpmc-device-lifecycle
+    text: Installed, configured and decommissioned about 300 routers, switches, firewalls and wireless access points across about 12 new and upgraded sites.
+    metric:
+      value: "~300 devices, ~12 sites"
+      basis: Daniel's own estimate, confirmed 2026-12-04. Check against ticket history if available; att-02 can confirm scale.
+    evidence:
+      - kind: attestation
+        ref: att-02
+        visibility: private
+    visibility: public
+
+  - id: jpmc-physical-remediation
+    text: Led physical remediation across Bay Area sites, including rack reorganization, structured cabling and server room layout for airflow and power.
+    evidence:
+      - kind: attestation
+        ref: att-02
+        visibility: private
+    visibility: public
+
+  - id: jpmc-cutovers
+    text: Diagnosed Layer 1 and 2 issues in live production and coordinated cutovers.
+    evidence:
+      - kind: attestation
+        ref: att-02
+        visibility: private
+    visibility: public
+
+  - id: ohana-platform-shipped
+    # Daniel wrote 228 of 256 attributed commits (three accounts, all his).
+    text: Built and run Ohana Live, a member platform with staff-approved sign-ups, a moderated forum and an on-device encrypted vault (server stores ciphertext only).
+    evidence:
+      - kind: url
+        ref: https://www.ohanarecovery.org/
+    visibility: public
+
+  - id: np-clients
+    text: Ran a solo technology consultancy for 50+ B2B clients over nine years, mostly in hospitality and regulated industries.
+    metric:
+      value: "50+"
+      basis: Distinct paying client accounts in merchant processing records, 2011 to 2020.
+    evidence:
+      - kind: attestation
+        ref: att-04
+        visibility: private
+    visibility: public
+
+  - id: ai-hotel-voice
+    text: Built voice AI templates for hotel operations, including a multilingual concierge with retrieval, a multi-agent booking flow and automated guest calls.
+    evidence:
+      - kind: repo
+        ref: https://github.com/DanielMinton/HotelDemo
+        note: Live demo URL returns 404 as of 2026-12-04, so the repo is the evidence
+    visibility: public
+
+  - id: ai-ticket-triage
+    text: Built a support ticket triage service that categorizes and prioritizes tickets through a LangGraph workflow, with FastAPI, PostgreSQL and a Next.js front end.
+    evidence:
+      - kind: repo
+        ref: https://github.com/DanielMinton/local-hotel-model
+    visibility: public
+
+  - id: ai-guest-request-router
+    text: Built a proof of concept for Flowtel AI that routes hotel guest requests to the right department using LangGraph.js and GPT-4o mini.
+    evidence:
+      - kind: repo
+        ref: https://github.com/DanielMinton/dev-homework
+    visibility: public
+
+  - id: fieldservice-dispatcher-built
+    text: Built a field service dispatcher console as a Power Apps code app on Dataverse, with a Power Automate flow and a Copilot Studio agent.
+    evidence:
+      - kind: url
+        ref: https://danielminton.github.io/fieldservice-dispatcher-demo/
+      - kind: repo
+        ref: https://github.com/DanielMinton/fieldservice-dispatcher-demo
+    visibility: public
+
+  - id: blc-document-automation
+    # "$12M+ in annual transactions" held back: no counting basis yet (R4).
+    text: Built the document generation and workflow automation for a statewide alcoholic beverage licensing consultancy.
+    evidence:
+      - kind: attestation
+        ref: att-04
+        visibility: private
+    visibility: public
+
+  - id: blc-engagements
+    text: Ran licensing engagements end to end, from application strategy and agency navigation to compliance and issuance.
+    evidence:
+      - kind: attestation
+        ref: att-04
+        visibility: private
+    visibility: public
+
+  - id: blc-lending
+    text: Managed the firm's private lending arm as loan manager and escrow agent, handling closings and transaction documents.
+    evidence:
+      - kind: attestation
+        ref: att-04
+        visibility: private
+    visibility: resume
+
+# Parked: no evidence yet. Restore with an artifact in content/evidence/.
+#   ohana-attendance-data: "Built the attendance database and a React reporting dashboard covering
+#     160+ sessions, 260+ members and 3,100+ attendance records." Basis: row counts 162 / 267 / 3,145,
+#     data through 2026-02-25. Needs a totals-only dashboard screenshot.
+#   ohana-meeting-standards: "Wrote the meeting standards, ground rules and production guidelines for
+#     Ohana Recovery's nightly virtual meetings." Facebook page alone does not show them; needs a direct
+#     post link or a page on ohanarecovery.org (none in the sitemap as of 2026-12-04).
+#   np-service-site: "Built a production Next.js site for a local service business, with 24 area
+#     landing pages covering 139 communities." Needs screenshots and a count basis. Client not named.
+
+skills:
+  - group: Web
+    items: [TypeScript, React, Next.js, Python, Django, FastAPI, Node.js, Express]
+  - group: Data
+    items: [PostgreSQL, Prisma]
+  - group: AI
+    items: [Claude API, OpenAI API, LangGraph, Retrieval (RAG), Voice agents (VAPI)]
+  - group: Microsoft
+    items: [Power Apps, Dataverse, Power Automate, Copilot Studio]
+  - group: Infrastructure
+    items: [Routers and switches, Firewalls, Wireless, Structured cabling, Docker, Vercel, Railway]
+
+links:
+  - label: GitHub
+    url: https://github.com/DanielMinton
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/themodernopossum
+  - label: Calendly
+    url: https://calendly.com/danielminton
+  - label: Ohana Recovery
+    url: https://www.ohanarecovery.org/
